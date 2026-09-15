@@ -225,7 +225,8 @@ def style_ax(fig, ax):
 # ─────────────────────────────────────────────
 @st.cache_resource
 def load_and_train():
-    df = pd.read_csv("flood.csv")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    df = pd.read_csv(os.path.join(base_dir, "flood.csv"))
     df['Flood'] = (df['FloodProbability'] > 0.5).astype(int)
     X = df.drop(columns=['Flood', 'FloodProbability'])
     y = df['Flood']
